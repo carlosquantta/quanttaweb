@@ -514,6 +514,8 @@ table.cart{width:100%;border-collapse:collapse;font-size:14px}
 /* ---------- versión mobile: scroll vertical, sin escenario escalado ---------- */
 @media (max-width: 760px){
   html,body{overflow:auto;height:auto}
+  html{scroll-snap-type:y mandatory}
+  .slide{scroll-snap-align:start;scroll-snap-stop:always;min-height:100svh}
   #viewport{position:static;inset:auto;overflow:visible}
   #stage{position:relative;width:auto!important;height:auto!important;transform:none!important}
   .bg{position:fixed;inset:0;z-index:-1}

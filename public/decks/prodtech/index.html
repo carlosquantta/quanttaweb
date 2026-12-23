@@ -515,12 +515,12 @@ table.cart{width:100%;border-collapse:collapse;font-size:14px}
 @media (max-width: 760px){
   html,body{overflow:auto;height:auto}
   html{scroll-snap-type:y mandatory}
-  .slide{scroll-snap-align:start;scroll-snap-stop:always;min-height:100svh}
+  .slide{scroll-snap-align:start;scroll-snap-stop:always}
   #viewport{position:static;inset:auto;overflow:visible}
   #stage{position:relative;width:auto!important;height:auto!important;transform:none!important}
   .bg{position:fixed;inset:0;z-index:-1}
   #bar,#foot,.hint{display:none}
-  .slide{position:relative;inset:auto;opacity:1;visibility:visible;min-height:auto;padding:72px max(20px,env(safe-area-inset-left,0px)) 56px max(20px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);gap:0}
+  .slide{position:relative;inset:auto;opacity:1;visibility:visible;min-height:100svh;padding:72px max(20px,env(safe-area-inset-left,0px)) 56px max(20px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);gap:0}
   /* las animaciones de entrada dependen de .on; en reposo todo visible */
   .slide .a,.slide .a-fade{animation:none!important;opacity:1!important;transform:none!important}
   .bars .real{width:var(--r)!important;transition:none}
@@ -564,46 +564,6 @@ table.cart{width:100%;border-collapse:collapse;font-size:14px}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-label="Access">
-  <form id="gateform" autocomplete="off">
-    <img src="quantta-logo.svg" alt="Quantta" class="glogo">
-    <label for="gatekey">Enter the access key to view this deck</label>
-    <div class="grow"><input id="gatekey" type="password" spellcheck="false" autofocus><button type="submit">Enter</button></div>
-    <p id="gatemsg" aria-live="polite"></p>
-  </form>
-</div>
-<style>
-#gate{position:fixed;inset:0;z-index:9999;background:#0c1510;display:grid;place-items:center;font-family:Manrope,system-ui,sans-serif}
-#gate form{display:flex;flex-direction:column;gap:18px;width:min(420px,86vw)}
-#gate .glogo{width:170px;margin-bottom:18px}
-#gate label{color:#f7f0e1;font-size:16px;line-height:1.4}
-#gate .grow{display:flex;gap:10px}
-#gate input{flex:1;background:#132019;border:1px solid rgba(247,240,225,.22);color:#f7f0e1;font:500 16px/1 'JetBrains Mono',monospace;padding:14px 16px;border-radius:2px;outline:none}
-#gate input:focus{border-color:#c6f33e}
-#gate button{background:#c6f33e;color:#0c1510;border:0;font:700 14px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:0 22px;border-radius:2px;cursor:pointer}
-#gate p{min-height:20px;color:#f0c46a;font-size:14px;margin:0}
-body.locked #stage,body.locked #foot{visibility:hidden}
-</style>
-<script>
-(function(){
-  var H='2e0de9a5cc83d0d6f7a8e29d54d6d191d8dade1a18a956ffc1b70c463498af88', K='quantta-deck-ok';
-  var g=document.getElementById('gate'), f=document.getElementById('gateform'), i=document.getElementById('gatekey'), m=document.getElementById('gatemsg');
-  function open(){ g.remove(); document.body.classList.remove('locked'); }
-  try { if (sessionStorage.getItem(K)===H) { open(); return; } } catch(e) {}
-  document.body.classList.add('locked');
-  i.addEventListener('keydown', function(e){ e.stopPropagation(); });
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var v=new TextEncoder().encode(i.value.trim());
-    crypto.subtle.digest('SHA-256', v).then(function(b){
-      var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
-      if (h===H) { try{ sessionStorage.setItem(K,H); }catch(e){} open(); }
-      else { m.textContent='That key does not match.'; i.select(); }
-    });
-  });
-})();
-</script>
-
 <div id="viewport">
 <div id="stage">
 
